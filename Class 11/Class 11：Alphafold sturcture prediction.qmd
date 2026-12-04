@@ -1,0 +1,97 @@
+---
+title: "Class 11: AlphaFold structure prediction"
+author: "Pei Chen"
+format: pdf
+editor: visual
+---
+
+## Backgroun
+
+We ran AlphaFold2 from [colabfold](https://colab.research.google.com/github/sokrypton/ColabFold/blob/main/AlphaFold2.ipynb)
+
+We will:
+
+1. Read all model AF2 files
+2. Calculate RMSD between all models
+3. Calculate RMSF between all residues of all models
+4. Examine AF2 scores pLDDT and PAE
+5. Calculate residue consevation scores for all residues
+
+## HIV-Pr Monomer
+
+We got a zip archive file from colabfold that I have moved and unziped in my project directory
+
+```{r}
+model_dir <- "hivpr_monomer_94b5b/" 
+```
+
+```{r}
+list.files(model_dir, pattern = ".pdb")
+```
+
+```{r}
+pdb_files <- list.files(model_dir, pattern = ".pdb", full.names = T)
+```
+
+```{r}
+library(bio3d)
+
+pdbs <- pdbaln(pdb_files, exefile="msa")
+```
+
+```{r}
+rd <- rmsd(pdbs)
+```
+
+```{r}
+library(pheatmap)
+
+colnames(rd) <- paste0("m",1:5)
+rownames(rd) <- paste0("m",1:5)
+
+pheatmap(rd)
+
+```
+
+### 3. RMSF per residue
+
+```{r}
+rf <- rmsf(pdbs$xyz)
+plot(rf, type="h")
+```
+
+```{r}
+plot(pdbs$b[1,], typ="l")
+points(pdbs$b[2,], typ="l", col="red")
+points(pdbs$b[3,], typ="l", col="blue")
+points(pdbs$b[4,], typ="l", col="purple")
+points(pdbs$b[5,], typ="l", col="darkgreen")
+```
+
+## Score residue conservation
+
+```{r}
+aln_file <- pdb_files <- list.files(model_dir, pattern = ".a3m", full.names = T)
+aln  <- read.fasta(aln_file, to.upper = T)
+```
+
+```{r}
+s <- conserv(aln)
+```
+
+```{r}
+plot(s, typ="h")
+```
+
+```{r}
+consensus(aln, cutoff = 0.9)$seq
+```
+
+```{r}
+#library(bio3dview)
+#view.pdbs(pdbs)
+```
+
+
+
+
