@@ -2,7 +2,7 @@
 My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Diego.
 
 ## Contents
-- Class 5: [Data viz with ggplot](Class05/class05.html)
+- Class 5: [Data viz with ggplot](Class05/Class05.html)
   
 - Class 6: [R functions, CRAN and Bioconductor](Class06/Class06Rfunctions.html)
 
