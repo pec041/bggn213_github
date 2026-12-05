@@ -16,6 +16,6 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 
 - Class 11: [AlphaFold](Class11/Class11Alphafoldsturctureprediction.html)
 
-- Class 12: [Transcriptomics](Class12/Class12RNAseqwithDESeq2.html)
+- Class 12: [Transcriptomics](Class12/Class12RNAseqwithDESeq2.html) 
 
-- Class 15: [Unix](Class15/Class15.html)
+- Class 15: [Unix](Class15/class15.html)
