@@ -10,7 +10,7 @@ My classwork from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San Di
 
 - Class 8: [Machine Learning pt.2](Class08/Class08Mini-project.html)
 
-- Class 9: [Structural Bioinformatics (pt1)](Class09/Class09StructuralBioinformatics(pt 1.).html)
+- Class 9: [Structural Bioinformatics (pt1)](Class09/Class09StructuralBioinformatics(pt1.).html)
 
 - Class 10: [Halloween Candy Mini-Project](Class10/Class10Candyminiproject.html)
 
